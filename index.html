@@ -60,6 +60,15 @@
       background-size: 44px 44px;
     }
 
+    /* Esconde barra de rolagem horizontal em abas mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
     /* Animação suave de entrada */
     .reveal {
       opacity: 0;
@@ -90,26 +99,26 @@
     }
   </style>
 </head>
-<body class="bg-white text-ink selection:bg-brand-soft selection:text-brand">
+<body class="overflow-x-hidden bg-white text-ink selection:bg-brand-soft selection:text-brand">
 
   <!-- =========================================================
        HEADER / TOPO (Branco limpo com logo oficial VerContábil)
   ========================================================= -->
   <header class="sticky top-0 z-40 border-b border-brand/10 bg-white/95 backdrop-blur-md">
-    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:px-6 sm:py-3.5 lg:px-8">
       <!-- Logo Oficial VerContábil -->
-      <a href="#" class="flex items-center" aria-label="VerContábil Assessoria Contábil">
+      <a href="#" class="flex shrink-0 items-center" aria-label="VerContábil Assessoria Contábil">
         <img
           src="assets/logo-vercontabil.png"
           alt="VerContábil Assessoria Contábil"
-          class="h-9 w-auto sm:h-10"
+          class="h-7 w-auto sm:h-10"
         />
       </a>
 
-      <!-- Selo + CTA discreto -->
-      <div class="flex items-center gap-3">
-        <span class="inline-flex items-center gap-2 rounded-full border border-brand/15 bg-brand-tint px-3.5 py-1.5 text-xs font-semibold text-brand sm:text-sm">
-          <span class="h-2 w-2 rounded-full bg-brand"></span>
+      <!-- Selo -->
+      <div class="flex items-center">
+        <span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-brand/15 bg-brand-tint px-2.5 py-1 text-[11px] font-semibold text-brand sm:gap-2 sm:px-3.5 sm:py-1.5 sm:text-sm">
+          <span class="h-1.5 w-1.5 rounded-full bg-brand sm:h-2 sm:w-2"></span>
           <span>Material Gratuito • Edição 2027</span>
         </span>
       </div>
@@ -120,12 +129,12 @@
     <!-- =========================================================
          SEÇÃO 1 — HERO SECTION (Branca predominante + grade sutil)
     ========================================================= -->
-    <section class="bg-subtle-grid relative overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-20 lg:pt-16 lg:pb-24">
+    <section class="bg-subtle-grid relative overflow-hidden pt-8 pb-12 sm:pt-14 sm:pb-20 lg:pt-16 lg:pb-24">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        <div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
           <!-- Coluna Esquerda -->
           <div class="lg:col-span-6">
-            <div class="mb-5 inline-flex flex-wrap items-center gap-2">
+            <div class="mb-4 inline-flex flex-wrap items-center gap-2 sm:mb-5">
               <span class="inline-flex items-center gap-1.5 rounded-full border border-brand/15 bg-white px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-brand shadow-sm">
                 <span class="h-1.5 w-1.5 rounded-full bg-brand"></span>
                 Guia Prático para Empresas
@@ -135,12 +144,9 @@
               </span>
             </div>
 
-            <h1 class="font-sans text-3xl font-extrabold leading-[1.12] tracking-tight text-ink sm:text-4xl lg:text-[2.75rem]">
+            <h1 class="font-sans text-[1.75rem] font-extrabold leading-[1.15] tracking-tight text-ink sm:text-4xl lg:text-[2.75rem]">
               Reforma Tributária sem Complicação:
-              <span class="relative inline-block text-brand">
-                proteja o caixa e a margem
-                <span class="absolute bottom-0.5 left-0 -z-10 h-2.5 w-full bg-brand-lime/55"></span>
-              </span>
+              <span class="bg-gradient-to-t from-brand-lime/60 to-brand-lime/60 bg-[length:100%_0.32em] bg-no-repeat bg-bottom text-brand [box-decoration-break:clone] [-webkit-box-decoration-break:clone]">proteja o caixa e a margem</span>
               da sua empresa em 2027
             </h1>
 
@@ -398,46 +404,46 @@
           </a>
         </div>
 
-        <div class="mt-10 grid items-start gap-8 lg:grid-cols-12">
-          <!-- Abas -->
-          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-4 lg:grid-cols-1">
+        <div class="mt-8 grid items-start gap-6 lg:mt-10 lg:grid-cols-12 lg:gap-8">
+          <!-- Abas (carrossel horizontal no mobile, coluna vertical no desktop) -->
+          <div class="no-scrollbar flex gap-3 overflow-x-auto pb-2 snap-x lg:col-span-4 lg:grid lg:grid-cols-1 lg:overflow-visible lg:pb-0">
             <button
               type="button"
               data-preview="cap1"
-              class="preview-tab active rounded-xl border-2 border-brand bg-white p-4 text-left shadow-sm transition-all"
+              class="preview-tab active w-[225px] shrink-0 snap-start rounded-xl border-2 border-brand bg-white p-3.5 text-left shadow-sm transition-all sm:w-[250px] sm:p-4 lg:w-full"
             >
               <span class="block text-[11px] font-bold uppercase tracking-wider text-brand">Infográfico 01</span>
-              <span class="mt-0.5 block text-base font-bold text-ink">Calendário da Transição</span>
+              <span class="mt-0.5 block text-sm font-bold text-ink sm:text-base">Calendário da Transição</span>
               <span class="mt-0.5 block text-xs text-muted">De 2026 até o modelo final em 2033</span>
             </button>
 
             <button
               type="button"
               data-preview="cap2"
-              class="preview-tab rounded-xl border border-brand/15 bg-white/80 p-4 text-left transition-all hover:border-brand/40 hover:bg-white"
+              class="preview-tab w-[225px] shrink-0 snap-start rounded-xl border border-brand/15 bg-white/80 p-3.5 text-left transition-all hover:border-brand/40 hover:bg-white sm:w-[250px] sm:p-4 lg:w-full"
             >
               <span class="block text-[11px] font-bold uppercase tracking-wider text-muted">Infográfico 02</span>
-              <span class="mt-0.5 block text-base font-bold text-ink">As 3 Engrenagens do Caixa</span>
+              <span class="mt-0.5 block text-sm font-bold text-ink sm:text-base">As 3 Engrenagens do Caixa</span>
               <span class="mt-0.5 block text-xs text-muted">Split Payment, Crédito Amplo e Simples</span>
             </button>
 
             <button
               type="button"
               data-preview="cap3"
-              class="preview-tab rounded-xl border border-brand/15 bg-white/80 p-4 text-left transition-all hover:border-brand/40 hover:bg-white"
+              class="preview-tab w-[225px] shrink-0 snap-start rounded-xl border border-brand/15 bg-white/80 p-3.5 text-left transition-all hover:border-brand/40 hover:bg-white sm:w-[250px] sm:p-4 lg:w-full"
             >
               <span class="block text-[11px] font-bold uppercase tracking-wider text-muted">Infográfico 03</span>
-              <span class="mt-0.5 block text-base font-bold text-ink">Alíquotas e Reduções</span>
+              <span class="mt-0.5 block text-sm font-bold text-ink sm:text-base">Alíquotas e Reduções</span>
               <span class="mt-0.5 block text-xs text-muted">Faixas de 0%, -60%, -30% e ~26,5%</span>
             </button>
 
             <button
               type="button"
               data-preview="cap4"
-              class="preview-tab rounded-xl border border-brand/15 bg-white/80 p-4 text-left transition-all hover:border-brand/40 hover:bg-white"
+              class="preview-tab w-[225px] shrink-0 snap-start rounded-xl border border-brand/15 bg-white/80 p-3.5 text-left transition-all hover:border-brand/40 hover:bg-white sm:w-[250px] sm:p-4 lg:w-full"
             >
               <span class="block text-[11px] font-bold uppercase tracking-wider text-muted">Infográfico 04</span>
-              <span class="mt-0.5 block text-base font-bold text-ink">Preço, NCM &amp; Checklist</span>
+              <span class="mt-0.5 block text-sm font-bold text-ink sm:text-base">Preço, NCM &amp; Checklist</span>
               <span class="mt-0.5 block text-xs text-muted">Imposto por fora e auditoria do ERP</span>
             </button>
           </div>
@@ -628,9 +634,9 @@
 
           <!-- Coluna Direita: Card Branco do Formulário -->
           <div class="reveal lg:col-span-7" style="transition-delay: 80ms;">
-            <div class="rounded-3xl border border-brand/15 bg-white p-6 shadow-elevated sm:p-10">
+            <div class="rounded-3xl border border-brand/15 bg-white p-5 shadow-elevated sm:p-10">
               <div class="mb-6 border-b border-brand/10 pb-5">
-                <h3 class="font-sans text-2xl font-bold text-ink">Liberar Download do E-book</h3>
+                <h3 class="font-sans text-xl font-bold text-ink sm:text-2xl">Liberar Download do E-book</h3>
                 <p class="mt-1 text-sm text-muted">Preencha os campos abaixo para receber o material completo.</p>
               </div>
 
@@ -645,7 +651,7 @@
                     name="nome"
                     required
                     placeholder="Ex.: Mariana Almeida"
-                    class="w-full rounded-xl border border-slate-200 bg-brand-tint/40 px-4 py-3 text-sm text-ink placeholder:text-slate-400 transition focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/20"
+                    class="w-full rounded-xl border border-slate-200 bg-brand-tint/40 px-4 py-3 text-base text-ink placeholder:text-slate-400 transition focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/20 sm:text-sm"
                   />
                   <p class="error-msg mt-1 hidden text-xs text-red-600" data-error-for="nome">Por favor, informe seu nome completo.</p>
                 </div>
@@ -661,7 +667,7 @@
                       name="email"
                       required
                       placeholder="nome@suaempresa.com.br"
-                      class="w-full rounded-xl border border-slate-200 bg-brand-tint/40 px-4 py-3 text-sm text-ink placeholder:text-slate-400 transition focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/20"
+                      class="w-full rounded-xl border border-slate-200 bg-brand-tint/40 px-4 py-3 text-base text-ink placeholder:text-slate-400 transition focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/20 sm:text-sm"
                     />
                     <p class="error-msg mt-1 hidden text-xs text-red-600" data-error-for="email">Informe um e-mail válido.</p>
                   </div>
@@ -677,7 +683,7 @@
                       required
                       maxlength="15"
                       placeholder="(00) 00000-0000"
-                      class="w-full rounded-xl border border-slate-200 bg-brand-tint/40 px-4 py-3 text-sm text-ink placeholder:text-slate-400 transition focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/20"
+                      class="w-full rounded-xl border border-slate-200 bg-brand-tint/40 px-4 py-3 text-base text-ink placeholder:text-slate-400 transition focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/20 sm:text-sm"
                     />
                     <p class="error-msg mt-1 hidden text-xs text-red-600" data-error-for="whatsapp">Informe um WhatsApp válido com DDD.</p>
                   </div>
@@ -692,7 +698,7 @@
                       id="regime"
                       name="regime"
                       required
-                      class="w-full rounded-xl border border-slate-200 bg-brand-tint/40 px-4 py-3 text-sm text-ink transition focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/20"
+                      class="w-full rounded-xl border border-slate-200 bg-brand-tint/40 px-4 py-3 text-base text-ink transition focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/20 sm:text-sm"
                     >
                       <option value="" disabled selected>Selecione...</option>
                       <option value="Simples Nacional">Simples Nacional</option>
@@ -712,7 +718,7 @@
                       id="publico"
                       name="publico"
                       required
-                      class="w-full rounded-xl border border-slate-200 bg-brand-tint/40 px-4 py-3 text-sm text-ink transition focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/20"
+                      class="w-full rounded-xl border border-slate-200 bg-brand-tint/40 px-4 py-3 text-base text-ink transition focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/20 sm:text-sm"
                     >
                       <option value="" disabled selected>Selecione...</option>
                       <option value="Vendo para consumidor final B2C">Vendo para consumidor final B2C</option>
@@ -820,7 +826,7 @@
     aria-modal="true"
     aria-labelledby="modal-title"
   >
-    <div class="modal-panel relative w-full max-w-lg rounded-3xl border border-brand/15 bg-white p-7 text-center shadow-2xl sm:p-10">
+    <div class="modal-panel relative max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-3xl border border-brand/15 bg-white p-5 text-center shadow-2xl sm:p-10">
       <button
         type="button"
         id="close-modal"
