@@ -417,13 +417,13 @@
           </a>
         </div>
 
-        <div class="mt-8 grid items-start gap-6 lg:mt-10 lg:grid-cols-12 lg:gap-8">
-          <!-- Abas (carrossel horizontal no mobile, coluna vertical no desktop) -->
-          <div class="no-scrollbar flex gap-3 overflow-x-auto pb-2 snap-x lg:col-span-4 lg:grid lg:grid-cols-1 lg:overflow-visible lg:pb-0">
+        <div class="mt-8 grid items-start gap-6 lg:mt-10 lg:grid-cols-12 lg:items-stretch lg:gap-8">
+          <!-- Abas (carrossel horizontal no mobile, coluna esticada no desktop) -->
+          <div class="no-scrollbar flex gap-3 overflow-x-auto pb-2 snap-x lg:col-span-4 lg:grid lg:grid-cols-1 lg:grid-rows-4 lg:gap-4 lg:overflow-visible lg:pb-0">
             <button
               type="button"
               data-preview="cap1"
-              class="preview-tab active w-[225px] shrink-0 snap-start rounded-xl border-2 border-brand bg-white p-3.5 text-left shadow-sm transition-all sm:w-[250px] sm:p-4 lg:w-full"
+              class="preview-tab active flex w-[225px] shrink-0 snap-start flex-col justify-center rounded-xl border-2 border-brand bg-white p-3.5 text-left shadow-sm transition-all sm:w-[250px] sm:p-4 lg:h-full lg:w-full"
             >
               <span class="block text-[11px] font-bold uppercase tracking-wider text-brand">Infográfico 01</span>
               <span class="mt-0.5 block text-sm font-bold text-ink sm:text-base">Calendário da Transição</span>
@@ -433,7 +433,7 @@
             <button
               type="button"
               data-preview="cap2"
-              class="preview-tab w-[225px] shrink-0 snap-start rounded-xl border border-brand/15 bg-white/80 p-3.5 text-left transition-all hover:border-brand/40 hover:bg-white sm:w-[250px] sm:p-4 lg:w-full"
+              class="preview-tab flex w-[225px] shrink-0 snap-start flex-col justify-center rounded-xl border border-brand/15 bg-white/80 p-3.5 text-left transition-all hover:border-brand/40 hover:bg-white sm:w-[250px] sm:p-4 lg:h-full lg:w-full"
             >
               <span class="block text-[11px] font-bold uppercase tracking-wider text-muted">Infográfico 02</span>
               <span class="mt-0.5 block text-sm font-bold text-ink sm:text-base">As 3 Engrenagens do Caixa</span>
@@ -443,7 +443,7 @@
             <button
               type="button"
               data-preview="cap3"
-              class="preview-tab w-[225px] shrink-0 snap-start rounded-xl border border-brand/15 bg-white/80 p-3.5 text-left transition-all hover:border-brand/40 hover:bg-white sm:w-[250px] sm:p-4 lg:w-full"
+              class="preview-tab flex w-[225px] shrink-0 snap-start flex-col justify-center rounded-xl border border-brand/15 bg-white/80 p-3.5 text-left transition-all hover:border-brand/40 hover:bg-white sm:w-[250px] sm:p-4 lg:h-full lg:w-full"
             >
               <span class="block text-[11px] font-bold uppercase tracking-wider text-muted">Infográfico 03</span>
               <span class="mt-0.5 block text-sm font-bold text-ink sm:text-base">Alíquotas e Reduções</span>
@@ -453,7 +453,7 @@
             <button
               type="button"
               data-preview="cap4"
-              class="preview-tab w-[225px] shrink-0 snap-start rounded-xl border border-brand/15 bg-white/80 p-3.5 text-left transition-all hover:border-brand/40 hover:bg-white sm:w-[250px] sm:p-4 lg:w-full"
+              class="preview-tab flex w-[225px] shrink-0 snap-start flex-col justify-center rounded-xl border border-brand/15 bg-white/80 p-3.5 text-left transition-all hover:border-brand/40 hover:bg-white sm:w-[250px] sm:p-4 lg:h-full lg:w-full"
             >
               <span class="block text-[11px] font-bold uppercase tracking-wider text-muted">Infográfico 04</span>
               <span class="mt-0.5 block text-sm font-bold text-ink sm:text-base">Preço, NCM &amp; Checklist</span>
@@ -462,8 +462,8 @@
           </div>
 
           <!-- Painel de prévia -->
-          <div class="lg:col-span-8">
-            <div class="overflow-hidden rounded-2xl border border-brand/15 bg-white shadow-elevated">
+          <div class="lg:col-span-8 lg:flex">
+            <div class="w-full overflow-hidden rounded-2xl border border-brand/15 bg-white shadow-elevated lg:flex lg:flex-col lg:justify-between">
               <!-- Prévia 1 -->
               <div id="preview-cap1" class="preview-panel">
                 <img
